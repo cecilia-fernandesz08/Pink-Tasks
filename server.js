@@ -1,0 +1,69 @@
+const express = require("express");
+const mysql = require("mysql2");
+
+const PORT = 3000;
+
+const app = express();
+
+app.use(express.json());
+app.use(express.static('public'));
+
+const db = mysql.createConnection({
+  host: "localhost",
+  user: "root",
+  password: "root",
+  database: "pink_tasks",
+});
+
+db.connect((err) => {
+  if (err) {
+    console.log("Erro ao conectar:", err);
+    return;
+  }
+
+  console.log("Banco de dados MySQL conectado!");
+});
+
+app.get("/tarefas", (req, res) => {
+  const sql = "SELECT * FROM tarefas";
+  db.query(sql, (err, results) => {
+    if (err) {
+      return res.status(500).json({ erro: "Erro ao buscar tarefas" });
+    }
+    res.json(results);
+  });
+});
+
+app.post("/tarefas", (req, res) => {
+  const { titulo, descricao, prioridade, status } = req.body;
+  const sql = "INSERT INTO tarefas (titulo, descricao, prioridade, status) VALUES (?, ?, ?, ?)";
+  db.query(sql, [titulo, descricao, prioridade, status], (err, result) => {
+    if (err) return res.status(500).json({ erro: "Erro ao cadastrar" });
+    res.status(201).json({ mensagem: "Cadastrado!", id: result.insertId });
+  });
+});
+
+app.put("/tarefas/:id", (req, res) => {
+  const { id } = req.params;
+  const { titulo, descricao, prioridade, status } = req.body;
+  const sql = "UPDATE tarefas SET titulo = ?, descricao = ?, prioridade = ?, status = ? WHERE id = ?";
+
+  db.query(sql, [titulo, descricao, prioridade, status, id], (err, result) => {
+    if (err) return res.status(500).json({ erro: "Erro ao atualizar tarefa" });
+    res.json({ mensagem: "Tarefa atualizada!", id });
+  });
+});
+
+app.delete("/tarefas/:id", (req, res) => {
+  const { id } = req.params;
+  const sql = "DELETE FROM tarefas WHERE id = ?";
+
+  db.query(sql, [id], (err, result) => {
+    if (err) return res.status(500).json({ erro: "Erro ao excluir tarefa" });
+    res.json({ mensagem: "Tarefa excluída!", id });
+  });
+});
+
+app.listen(PORT, () => {
+  console.log(`Servidor rodando em http://localhost:${PORT}`);
+});
