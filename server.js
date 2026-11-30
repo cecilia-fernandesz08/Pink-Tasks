@@ -6,7 +6,7 @@ const PORT = 3000;
 const app = express();
 
 app.use(express.json());
-app.use(express.static('public'));
+app.use(express.static("public"));
 
 const db = mysql.createConnection({
   host: "localhost",
@@ -36,20 +36,52 @@ app.get("/tarefas", (req, res) => {
 
 app.post("/tarefas", (req, res) => {
   const { titulo, descricao, prioridade, status } = req.body;
+  if (!titulo || !descricao || !prioridade || !status) {
+    return res.status(400).json({
+      erro: "Preencha todos os campos!",
+    });
+  }
+  if (
+    typeof titulo !== "string" || typeof descricao !== "string" || typeof prioridade !== "string" || typeof status !== "string" ||
+    !titulo.trim() ||
+    !descricao.trim() ||
+    !prioridade.trim() ||
+    !status.trim()
+  ) {
+    return res.status(400).json({
+      err: "Os campos não podem ficar vazios!",
+    });
+  }
+
   const sql = "INSERT INTO tarefas (titulo, descricao, prioridade, status) VALUES (?, ?, ?, ?)";
-  db.query(sql, [titulo, descricao, prioridade, status], (err, result) => {
-    if (err) return res.status(500).json({ erro: "Erro ao cadastrar" });
-    res.status(201).json({ mensagem: "Cadastrado!", id: result.insertId });
+  
+   db.query(sql, [
+    titulo.trim(),
+    descricao.trim(),
+    prioridade.trim(),
+    status.trim()
+  ], (err, result) => {
+    if (err) {
+      return res.status(500).json({
+        err: "Erro ao cadastrar tarefa"
+      });
+    }
+
+    res.status(201).json({
+      mensagem: "Tarefa cadastrada!",
+      id: result.insertId
+    });
   });
 });
 
 app.put("/tarefas/:id", (req, res) => {
   const { id } = req.params;
   const { titulo, descricao, prioridade, status } = req.body;
-  const sql = "UPDATE tarefas SET titulo = ?, descricao = ?, prioridade = ?, status = ? WHERE id = ?";
+  const sql =
+    "UPDATE tarefas SET titulo = ?, descricao = ?, prioridade = ?, status = ? WHERE id = ?";
 
   db.query(sql, [titulo, descricao, prioridade, status, id], (err, result) => {
-    if (err) return res.status(500).json({ erro: "Erro ao atualizar tarefa" });
+    if (err) return res.status(500).json({ err: "Erro ao atualizar tarefa" });
     res.json({ mensagem: "Tarefa atualizada!", id });
   });
 });
@@ -59,7 +91,7 @@ app.delete("/tarefas/:id", (req, res) => {
   const sql = "DELETE FROM tarefas WHERE id = ?";
 
   db.query(sql, [id], (err, result) => {
-    if (err) return res.status(500).json({ erro: "Erro ao excluir tarefa" });
+    if (err) return res.status(500).json({ err: "Erro ao excluir tarefa" });
     res.json({ mensagem: "Tarefa excluída!", id });
   });
 });
