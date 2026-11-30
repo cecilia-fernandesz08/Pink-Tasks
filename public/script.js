@@ -50,9 +50,11 @@ formulario.addEventListener("submit", async (evento) => {
     evento.preventDefault();
 
     const titulo = document.getElementById("titulo").value.trim();
+    const descricao = document.getElementById("descricao").value.trim();
+    const prioridade = document.getElementById("prioridade").value;
 
-    if (!titulo) {
-        alert("Digite o título da tarefa!");
+    if (!titulo || !descricao || !prioridade) {
+        alert("Preencha todos os campos!");
         return;
     }
 
@@ -91,7 +93,8 @@ formulario.addEventListener("submit", async (evento) => {
             listarTarefas();
 
         } else {
-            alert("Erro ao salvar tarefa!");
+            const dadosErro = await resposta.json();
+            alert(dadosErro.erro || "Erro ao salvar tarefa!");
         }
 
     } catch (erro) {
