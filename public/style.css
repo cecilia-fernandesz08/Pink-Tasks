@@ -518,14 +518,22 @@ footer {
     .menu-item {
         font-size: 10px;
         padding: 10px 3px;
+        gap: 3px;
+        white-space: nowrap;
+        text-align: center;
     }
 
     .menu-item span {
         font-size: 14px;
     }
 
+    .topbar h1 {
+        font-size: 18px;
+    }
+    
     .boas-vindas {
         padding: 18px 14px;
+        gap: 10px;
     }
 
     .boas-vindas h2 {
@@ -539,6 +547,10 @@ footer {
     .formulario,
     .lista {
         padding: 16px 12px;
+    }
+
+    .titulo-secao h2 {
+        font-size: 18px;
     }
 
 }
