@@ -1,27 +1,37 @@
+require("dotenv").config();
+
 const express = require("express");
 const mysql = require("mysql2");
 
-const PORT = 3000;
+const db = mysql.createPool({
+host: process.env.DB_HOST,
+port: Number(process.env.DB_PORT || 3306),
+user: process.env.DB_USER,
+password: process.env.DB_PASSWORD,
+database: process.env.DB_NAME,
+ssl: process.env.DB_SSL === 'true'
+? { minVersion: 'TLSv1.2' }
+: undefined,
+waitForConnections: true,
+connectionLimit: 5,
+queueLimit: 0
+});
+
+const PORT =  process.env.PORT || 3000;
 
 const app = express();
 
 app.use(express.json());
 app.use(express.static("public"));
 
-const db = mysql.createConnection({
-  host: "localhost",
-  user: "root",
-  password: "root",
-  database: "pink_tasks",
-});
-
-db.connect((err) => {
+db.getConnection((err, connection) => {
   if (err) {
     console.log("Erro ao conectar:", err);
     return;
   }
 
   console.log("Banco de dados MySQL conectado!");
+  connection.release();
 });
 
 app.get("/tarefas", (req, res) => {

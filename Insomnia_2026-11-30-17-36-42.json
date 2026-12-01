@@ -1,0 +1,313 @@
+{
+	"log": {
+		"version": "1.2",
+		"creator": {
+			"name": "Insomnia REST Client",
+			"version": "insomnia.desktop.app:v13.5.0"
+		},
+		"entries": [
+			{
+				"startedDateTime": "2026-11-30T20:36:55.465Z",
+				"time": 12.674,
+				"request": {
+					"method": "DELETE",
+					"url": "http://localhost:3000/tarefas/9",
+					"httpVersion": "HTTP/1.1",
+					"cookies": [],
+					"headers": [],
+					"queryString": [],
+					"postData": {
+						"mimeType": "",
+						"text": ""
+					},
+					"headersSize": -1,
+					"bodySize": -1
+				},
+				"response": {
+					"status": 200,
+					"statusText": "OK",
+					"httpVersion": "HTTP/1.1",
+					"cookies": [],
+					"headers": [
+						{
+							"name": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"name": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"name": "Content-Length",
+							"value": "41"
+						},
+						{
+							"name": "ETag",
+							"value": "W/\"29-oZTuDlVeUAm4O1Q6FXPNaU8MDf8\""
+						},
+						{
+							"name": "Date",
+							"value": "Mon, 30 Nov 2026 20:26:16 GMT"
+						},
+						{
+							"name": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"name": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"content": {
+						"size": 41,
+						"mimeType": "application/json; charset=utf-8",
+						"text": "{\"mensagem\":\"Tarefa excluída!\",\"id\":\"9\"}"
+					},
+					"redirectURL": "",
+					"headersSize": -1,
+					"bodySize": -1
+				},
+				"cache": {},
+				"timings": {
+					"blocked": -1,
+					"dns": -1,
+					"connect": -1,
+					"send": 0,
+					"wait": 12.674,
+					"receive": 0,
+					"ssl": -1
+				},
+				"comment": "Deletar tarefas"
+			},
+			{
+				"startedDateTime": "2026-11-30T20:36:55.465Z",
+				"time": 15.525,
+				"request": {
+					"method": "POST",
+					"url": "http://localhost:3000/tarefas",
+					"httpVersion": "HTTP/1.1",
+					"cookies": [],
+					"headers": [
+						{
+							"name": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"queryString": [],
+					"postData": {
+						"mimeType": "application/json",
+						"text": "{\n  \"titulo\": \"Estudar JavaScript\",\n  \"descricao\": \"Estudar requisições HTTP\",\n  \"prioridade\": \"Alta\",\n  \"status\": \"Pendente\"\n}"
+					},
+					"headersSize": -1,
+					"bodySize": -1
+				},
+				"response": {
+					"status": 201,
+					"statusText": "Created",
+					"httpVersion": "HTTP/1.1",
+					"cookies": [],
+					"headers": [
+						{
+							"name": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"name": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"name": "Content-Length",
+							"value": "41"
+						},
+						{
+							"name": "ETag",
+							"value": "W/\"29-raYKUQRlxZq+keXBBGbmHMwzIa8\""
+						},
+						{
+							"name": "Date",
+							"value": "Mon, 30 Nov 2026 20:24:25 GMT"
+						},
+						{
+							"name": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"name": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"content": {
+						"size": 41,
+						"mimeType": "application/json; charset=utf-8",
+						"text": "{\"mensagem\":\"Tarefa cadastrada!\",\"id\":12}"
+					},
+					"redirectURL": "",
+					"headersSize": -1,
+					"bodySize": -1
+				},
+				"cache": {},
+				"timings": {
+					"blocked": -1,
+					"dns": -1,
+					"connect": -1,
+					"send": 0,
+					"wait": 15.525,
+					"receive": 0,
+					"ssl": -1
+				},
+				"comment": "Cadastrar Tarefas"
+			},
+			{
+				"startedDateTime": "2026-11-30T20:36:55.465Z",
+				"time": 35.603,
+				"request": {
+					"method": "GET",
+					"url": "http://localhost:3000/tarefas",
+					"httpVersion": "HTTP/1.1",
+					"cookies": [],
+					"headers": [],
+					"queryString": [],
+					"postData": {
+						"mimeType": "",
+						"text": ""
+					},
+					"headersSize": -1,
+					"bodySize": -1
+				},
+				"response": {
+					"status": 200,
+					"statusText": "OK",
+					"httpVersion": "HTTP/1.1",
+					"cookies": [],
+					"headers": [
+						{
+							"name": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"name": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"name": "Content-Length",
+							"value": "665"
+						},
+						{
+							"name": "ETag",
+							"value": "W/\"299-oXfgcKEfoNjdcz6eB2gdm6WoS78\""
+						},
+						{
+							"name": "Date",
+							"value": "Mon, 30 Nov 2026 20:23:21 GMT"
+						},
+						{
+							"name": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"name": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"content": {
+						"size": 665,
+						"mimeType": "application/json; charset=utf-8",
+						"text": "[{\"id\":2,\"titulo\":\"Minha primeira tarefa\",\"descricao\":\"Testando Pink Tasks\",\"prioridade\":\"Alta\",\"status\":\"Pendente\"},{\"id\":4,\"titulo\":\"Estudar programação\",\"descricao\":\"Continuar o projeto Pink Tasks\",\"prioridade\":\"Alta\",\"status\":\"Pendente\"},{\"id\":5,\"titulo\":\"Estudar calculo integral\",\"descricao\":\"conteudo de integrais\",\"prioridade\":\"Alta\",\"status\":\"Pendente\"},{\"id\":7,\"titulo\":\"Estudar Html e css\",\"descricao\":\"Testar o cadastro do CRUD\",\"prioridade\":\"Alta\",\"status\":\"Pendente\"},{\"id\":9,\"titulo\":\"gerencia\",\"descricao\":\"seminario\",\"prioridade\":\"Média\",\"status\":\"Pendente\"},{\"id\":10,\"titulo\":\"poo\",\"descricao\":\"prova\",\"prioridade\":\"Baixa\",\"status\":\"Pendente\"}]"
+					},
+					"redirectURL": "",
+					"headersSize": -1,
+					"bodySize": -1
+				},
+				"cache": {},
+				"timings": {
+					"blocked": -1,
+					"dns": -1,
+					"connect": -1,
+					"send": 0,
+					"wait": 35.603,
+					"receive": 0,
+					"ssl": -1
+				},
+				"comment": "Listar Tarefas"
+			},
+			{
+				"startedDateTime": "2026-11-30T20:36:55.465Z",
+				"time": 31.97,
+				"request": {
+					"method": "PUT",
+					"url": "http://localhost:3000/tarefas/2",
+					"httpVersion": "HTTP/1.1",
+					"cookies": [],
+					"headers": [
+						{
+							"name": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"queryString": [],
+					"postData": {
+						"mimeType": "application/json",
+						"text": "{\n  \"titulo\": \"Estudar JavaScript\",\n  \"descricao\": \"Estudar GET, POST, PUT e DELETE\",\n  \"prioridade\": \"Média\",\n  \"status\": \"Concluída\"\n}"
+					},
+					"headersSize": -1,
+					"bodySize": -1
+				},
+				"response": {
+					"status": 200,
+					"statusText": "OK",
+					"httpVersion": "HTTP/1.1",
+					"cookies": [],
+					"headers": [
+						{
+							"name": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"name": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"name": "Content-Length",
+							"value": "42"
+						},
+						{
+							"name": "ETag",
+							"value": "W/\"2a-yIujVZuUhyGuQ4XYoZ7mcHuUQvU\""
+						},
+						{
+							"name": "Date",
+							"value": "Mon, 30 Nov 2026 20:25:06 GMT"
+						},
+						{
+							"name": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"name": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"content": {
+						"size": 42,
+						"mimeType": "application/json; charset=utf-8",
+						"text": "{\"mensagem\":\"Tarefa atualizada!\",\"id\":\"2\"}"
+					},
+					"redirectURL": "",
+					"headersSize": -1,
+					"bodySize": -1
+				},
+				"cache": {},
+				"timings": {
+					"blocked": -1,
+					"dns": -1,
+					"connect": -1,
+					"send": 0,
+					"wait": 31.97,
+					"receive": 0,
+					"ssl": -1
+				},
+				"comment": "Atualizar tarefas"
+			}
+		]
+	}
+}

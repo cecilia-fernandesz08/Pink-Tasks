@@ -1,0 +1,15 @@
+CREATE database pink_tasks;
+
+USE pink_tasks;
+
+CREATE TABLE tarefas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(100),
+    descricao VARCHAR(255),
+    prioridade VARCHAR(20),
+    status VARCHAR(20)
+);
+
+DESCRIBE tarefas;
+
+select * from tarefas;
