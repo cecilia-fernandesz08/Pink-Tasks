@@ -30,11 +30,13 @@ A aplicação possui uma interface moderna, intuitiva e com identidade visual em
 
 **Banco de dados**
 - MySQL
+- TiDB Cloud
 
-**Ferramentas**
+**Ferramentas e serviços**
 - Git e GitHub
 - Insomnia
 - Visual Studio Code
+- Render
 
 ## 📂 Estrutura do projeto
 
@@ -47,11 +49,12 @@ Pink-Tasks/
 ├── server.js
 ├── package.json
 ├── package-lock.json
-├── .env
+├── db.sql
+├── .gitignore
 └── README.md
 ```
 
-## ⚙️ Como executar o projeto
+## ⚙️ Como executar o projeto localmente
 
 ### 1. Pré-requisitos
 
@@ -97,7 +100,7 @@ CREATE TABLE tarefas (
 
 ### 6. Configurar as variáveis de ambiente
 
-Crie um arquivo `.env` na raiz do projeto com as seguintes variáveis:
+Crie um arquivo `.env` na raiz do projeto:
 
 ```env
 DB_HOST=localhost
@@ -109,7 +112,11 @@ DB_SSL=false
 PORT=3000
 ```
 
-Substitua os dados pelos valores da sua instalação do MySQL.
+Substitua os valores pelas configurações do seu MySQL local.
+
+Para utilizar o TiDB Cloud, configure as credenciais fornecidas pelo serviço e utilize `DB_SSL=true`.
+
+**Importante:** o arquivo `.env` contém informações confidenciais e não deve ser enviado ao GitHub.
 
 ### 7. Iniciar o servidor
 
@@ -124,6 +131,15 @@ Abra o navegador e acesse:
 ```text
 http://localhost:3000
 ```
+
+## ☁️ Hospedagem
+
+O backend da aplicação está hospedado no Render e o banco de dados está hospedado no TiDB Cloud.
+
+**Aplicação online:** https://pink-tasks.onrender.com
+
+**Repositório GitHub:**  
+https://github.com/cecilia-fernandesz08/Pink-Tasks
 
 ## 🔗 API REST
 
@@ -140,9 +156,10 @@ A aplicação possui as seguintes rotas:
 
 As credenciais do banco de dados são armazenadas em variáveis de ambiente no arquivo `.env`, que não deve ser enviado ao GitHub.
 
+O arquivo `.gitignore` é utilizado para impedir o envio de arquivos confidenciais e dependências desnecessárias.
+
 ## 👩‍💻 Desenvolvedora
 
 **Cecília Fernandes**
 
 Projeto acadêmico desenvolvido para a disciplina de Desenvolvimento Web.
-
