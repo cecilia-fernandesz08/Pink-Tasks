@@ -61,6 +61,7 @@ Pink-Tasks/
 - Node.js instalado.
 - MySQL instalado e em execução.
 - Git instalado (opcional).
+  
 
 ### 2. Clonar o repositório
 
