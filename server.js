@@ -90,8 +90,7 @@ app.post("/tarefas", (req, res) => {
 app.put("/tarefas/:id", (req, res) => {
   const { id } = req.params;
   const { titulo, descricao, prioridade, status } = req.body;
-  const sql =
-    "UPDATE tarefas SET titulo = ?, descricao = ?, prioridade = ?, status = ? WHERE id = ?";
+
   if (
     typeof titulo !== "string" ||
     typeof descricao !== "string" ||
@@ -144,8 +143,22 @@ app.delete("/tarefas/:id", (req, res) => {
   const sql = "DELETE FROM tarefas WHERE id = ?";
 
   db.query(sql, [id], (err, result) => {
-    if (err) return res.status(500).json({ err: "Erro ao excluir tarefa" });
-    res.json({ mensagem: "Tarefa excluída!", id });
+    if (err) {
+      return res.status(500).json({ 
+        err: "Erro ao excluir tarefa"
+       });
+      }
+      
+   if (result.affectedRows === 0) {
+      return res.status(404).json({
+        erro: "Tarefa não encontrada!"
+      });
+    }
+
+    res.json({
+      mensagem: "Tarefa excluída!",
+      id
+    });
   });
 });
 
