@@ -1,4 +1,4 @@
-const API = "https://github.com/cecilia-fernandesz08/Pink-Tasks.git";
+const API = "/tarefas";
 
 let tarefaEditando = null;
 let statusEditando = "Pendente";
