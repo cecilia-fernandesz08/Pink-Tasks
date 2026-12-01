@@ -42,7 +42,10 @@ app.post("/tarefas", (req, res) => {
     });
   }
   if (
-    typeof titulo !== "string" || typeof descricao !== "string" || typeof prioridade !== "string" || typeof status !== "string" ||
+    typeof titulo !== "string" ||
+    typeof descricao !== "string" ||
+    typeof prioridade !== "string" ||
+    typeof status !== "string" ||
     !titulo.trim() ||
     !descricao.trim() ||
     !prioridade.trim() ||
@@ -53,25 +56,25 @@ app.post("/tarefas", (req, res) => {
     });
   }
 
-  const sql = "INSERT INTO tarefas (titulo, descricao, prioridade, status) VALUES (?, ?, ?, ?)";
-  
-   db.query(sql, [
-    titulo.trim(),
-    descricao.trim(),
-    prioridade.trim(),
-    status.trim()
-  ], (err, result) => {
-    if (err) {
-      return res.status(500).json({
-        err: "Erro ao cadastrar tarefa"
-      });
-    }
+  const sql =
+    "INSERT INTO tarefas (titulo, descricao, prioridade, status) VALUES (?, ?, ?, ?)";
 
-    res.status(201).json({
-      mensagem: "Tarefa cadastrada!",
-      id: result.insertId
-    });
-  });
+  db.query(
+    sql,
+    [titulo.trim(), descricao.trim(), prioridade.trim(), status.trim()],
+    (err, result) => {
+      if (err) {
+        return res.status(500).json({
+          err: "Erro ao cadastrar tarefa",
+        });
+      }
+
+      res.status(201).json({
+        mensagem: "Tarefa cadastrada!",
+        id: result.insertId,
+      });
+    },
+  );
 });
 
 app.put("/tarefas/:id", (req, res) => {
@@ -79,10 +82,50 @@ app.put("/tarefas/:id", (req, res) => {
   const { titulo, descricao, prioridade, status } = req.body;
   const sql =
     "UPDATE tarefas SET titulo = ?, descricao = ?, prioridade = ?, status = ? WHERE id = ?";
+  if (
+    typeof titulo !== "string" ||
+    typeof descricao !== "string" ||
+    typeof prioridade !== "string" ||
+    typeof status !== "string" ||
+    !titulo.trim() ||
+    !descricao.trim() ||
+    !prioridade.trim() ||
+    !status.trim()
+  ) {
+    return res.status(400).json({
+      erro: "Preencha todos os campos corretamente!",
+    });
+  }
+  db.query("SELECT id FROM tarefas WHERE id = ?", [id], (err, result) => {
+    if (err) {
+      return res.status(500).json({
+        erro: "Erro ao atualizar tarefa",
+      });
+    }
 
-  db.query(sql, [titulo, descricao, prioridade, status, id], (err, result) => {
-    if (err) return res.status(500).json({ err: "Erro ao atualizar tarefa" });
-    res.json({ mensagem: "Tarefa atualizada!", id });
+    if (result.length === 0) {
+      return res.status(404).json({
+        erro: "Tarefa não encontrada!",
+      });
+    }
+    const sqlUpdate =
+      "UPDATE tarefas SET titulo = ?, descricao = ?, prioridade = ?, status = ? WHERE id = ?";
+    
+    db.query(
+      sqlUpdate,
+      [titulo.trim(), descricao.trim(), prioridade.trim(), status.trim(), id],
+      (err,) => {
+        if (err) {
+          return res.status(500).json({
+            erro: "Erro ao atualizar tarefa",
+          });
+        }
+        res.json({
+          mensagem: "Tarefa atualizada!",
+          id,
+        });
+      }
+    );
   });
 });
 
