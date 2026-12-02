@@ -93,7 +93,7 @@ USE pink_tasks;
 CREATE TABLE tarefas (
     id INT AUTO_INCREMENT PRIMARY KEY,
     titulo VARCHAR(100) NOT NULL,
-    descricao VARCHAR(255) NOT NULL,
+    descricao VARCHAR(255),
     prioridade VARCHAR(20) NOT NULL,
     status VARCHAR(20) NOT NULL
 );
@@ -122,7 +122,7 @@ Para utilizar o TiDB Cloud, configure as credenciais fornecidas pelo serviço e 
 ### 7. Iniciar o servidor
 
 ```bash
-npm run dev
+npm start
 ```
 
 ### 8. Acessar a aplicação
