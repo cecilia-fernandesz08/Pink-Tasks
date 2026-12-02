@@ -46,7 +46,16 @@ app.get("/tarefas", (req, res) => {
 
 app.post("/tarefas", (req, res) => {
   const { titulo, descricao, prioridade, status } = req.body;
-  if (!titulo || !descricao || !prioridade || !status) {
+
+  const prioridades = ["Baixa", "Média", "Alta"]; 
+
+  if(!prioridades.includes(prioridade)) {
+    return res.status(400).json({
+      erro: "Prioridade inválida. Use 'Baixa', 'Média' ou 'Alta'.",
+    });
+  }
+
+  if (!titulo || !prioridade || !status) {
     return res.status(400).json({
       erro: "Preencha todos os campos!",
     });
@@ -57,12 +66,11 @@ app.post("/tarefas", (req, res) => {
     typeof prioridade !== "string" ||
     typeof status !== "string" ||
     !titulo.trim() ||
-    !descricao.trim() ||
     !prioridade.trim() ||
     !status.trim()
   ) {
     return res.status(400).json({
-      err: "Os campos não podem ficar vazios!",
+      erro: "Os campos não podem ficar vazios!",
     });
   }
 
@@ -75,7 +83,7 @@ app.post("/tarefas", (req, res) => {
     (err, result) => {
       if (err) {
         return res.status(500).json({
-          err: "Erro ao cadastrar tarefa",
+          erro: "Erro ao cadastrar tarefa",
         });
       }
 
@@ -91,13 +99,20 @@ app.put("/tarefas/:id", (req, res) => {
   const { id } = req.params;
   const { titulo, descricao, prioridade, status } = req.body;
 
+  const prioridades = ["Baixa", "Média", "Alta"];
+
+  if(!prioridades.includes(prioridade)) {
+    return res.status(400).json({
+      erro: "Prioridade inválida. Use 'Baixa', 'Média' ou 'Alta'.",
+    });
+  }
+
   if (
     typeof titulo !== "string" ||
     typeof descricao !== "string" ||
     typeof prioridade !== "string" ||
     typeof status !== "string" ||
     !titulo.trim() ||
-    !descricao.trim() ||
     !prioridade.trim() ||
     !status.trim()
   ) {
@@ -134,7 +149,7 @@ app.put("/tarefas/:id", (req, res) => {
           id,
         });
       }
-    );
+    ); 
   });
 });
 
@@ -145,7 +160,7 @@ app.delete("/tarefas/:id", (req, res) => {
   db.query(sql, [id], (err, result) => {
     if (err) {
       return res.status(500).json({ 
-        err: "Erro ao excluir tarefa"
+        erro: "Erro ao excluir tarefa"
        });
       }
       

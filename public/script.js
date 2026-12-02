@@ -18,24 +18,38 @@ async function listarTarefas() {
 
     const tarefas = await resposta.json();
 
-    lista.innerHTML = "";
+    lista.replaceChildren();
+
+    if (tarefas.length === 0) {
+      lista.textContent = "Nenhuma tarefa cadastrada.";
+      return;
+    }
 
     tarefas.forEach((tarefa) => {
-      lista.innerHTML += `
-                <div class="tarefa">
-                    <h3>${tarefa.titulo}</h3>
-                    <p>${tarefa.descricao || "Sem descrição"}</p>
-                    <p>Prioridade: ${tarefa.prioridade}</p>
-                    <p>Status: ${tarefa.status}</p>
+      const card = document.createElement("div");
+      card.className = "tarefa";
 
-                    <button type="button" class="btn-editar" data-id="${tarefa.id}">
-                     Editar
-                    </button>
 
-                    <button type="button" class="btn-excluir" data-id="${tarefa.id}"> Excluir
-                    </button>
-                </div>
+      card.innerHTML = `
+                    <h3></h3>
+                    <p></p>
+                    <p></p>
+                    <p></p>
+                    <button type="button" class="btn-editar">Editar</button>
+                    <button type="button" class="btn-excluir">Excluir</button>
             `;
+            card.querySelector("h3").textContent = tarefa.titulo;
+
+            const paragrafos = card.querySelectorAll("p");
+            
+            paragrafos[0].textContent = tarefa.descricao || "Sem descrição";
+            paragrafos[1].textContent = `Prioridade: ${tarefa.prioridade}`;
+            paragrafos[2].textContent = `Status: ${tarefa.status}`;
+
+            card.querySelector(".btn-editar").dataset.id = tarefa.id;
+            card.querySelector(".btn-excluir").dataset.id = tarefa.id;
+
+            lista.appendChild(card);
     });
   } catch (erro) {
     console.error("Erro ao listar tarefas:", erro);
@@ -50,7 +64,7 @@ formulario.addEventListener("submit", async (evento) => {
   const descricao = document.getElementById("descricao").value.trim();
   const prioridade = document.getElementById("prioridade").value;
 
-  if (!titulo || !descricao || !prioridade) {
+  if (!titulo || !prioridade) {
     alert("Preencha todos os campos!");
     return;
   }
